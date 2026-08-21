@@ -2,82 +2,122 @@
 
 import { motion } from "framer-motion";
 
+const stats = [
+  {
+    value: "0.85",
+    label: "Clinical Recall",
+  },
+  {
+    value: "0.88",
+    label: "BRFSS Recall",
+  },
+  {
+    value: "350K+",
+    label: "Records Analyzed",
+  },
+  {
+    value: "3",
+    label: "ML Models",
+  },
+];
+
 export default function PortfolioAbout() {
   return (
-    <section id="about" className="min-h-screen py-20 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              About Me
-            </span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section
+      id="about"
+      className="border-t border-neutral-200 bg-[#f7f7f5]"
+    >
+      <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 lg:py-32">
+        <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+          {/* Section label */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-2xl blur-xl" />
-              <div className="relative bg-gradient-to-br from-[#1a1f2e] to-[#0B0D12] p-8 rounded-2xl border border-gray-800">
-                <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                  I'm a Computer Science student at the University of Pécs, Hungary, specializing in 
-                  <span className="text-purple-400"> Machine Learning</span> and <span className="text-purple-400">Data Science</span>.
-                </p>
-                <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                  Currently working on my final-year thesis focused on <span className="text-blue-400">diabetes prediction using ML models</span> on 
-                  imbalanced datasets—tackling real-world clinical challenges with data-driven solutions.
-                </p>
-                <p className="text-lg text-gray-300 leading-relaxed">
-                  I combine technical skills in <span className="text-blue-400">Python, Java, and C</span> with 
-                  expertise in <span className="text-blue-400">XGBoost, Random Forest, and scikit-learn</span> to build 
-                  impactful machine learning solutions.
-                </p>
-              </div>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+              About Me
+            </p>
+
+            <div className="mt-5 h-px w-16 bg-neutral-900" />
+
+            <p className="mt-6 max-w-xs text-sm leading-6 text-neutral-500">
+              Computer Science graduate focused on practical machine learning,
+              data science, and software systems.
+            </p>
           </motion.div>
 
+          {/* Main content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="grid grid-cols-2 gap-4"
+            transition={{ duration: 0.7, delay: 0.1 }}
           >
-            {[
-              { label: "ML Models Built", value: "3+", color: "from-purple-500 to-pink-500" },
-              { label: "Datasets Processed", value: "350K+", color: "from-blue-500 to-cyan-500" },
-              { label: "Best AUC Score", value: "0.92", color: "from-green-500 to-emerald-500" },
-              { label: "Recall Improvement", value: "200%+", color: "from-orange-500 to-red-500" },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                className="relative group"
-              >
-                <div className={`absolute -inset-0.5 bg-gradient-to-r ${stat.color} rounded-xl opacity-50 group-hover:opacity-100 transition-opacity duration-300 blur`} />
-                <div className="relative bg-[#0B0D12] p-6 rounded-xl border border-gray-800">
-                  <p className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+            <h2 className="max-w-4xl text-3xl font-medium leading-tight tracking-[-0.03em] text-neutral-900 md:text-5xl">
+              I build practical{" "}
+              <span className="font-semibold">data, machine learning,</span>{" "}
+              and software systems that turn real-world problems into useful
+              solutions.
+            </h2>
+
+            <div className="mt-10 max-w-3xl space-y-6 text-base leading-7 text-neutral-600 md:text-lg">
+              <p>
+                I recently completed my Bachelor of Science in Computer Science
+                at the University of Pécs, Hungary, with a focus on Data
+                Science and Machine Learning.
+              </p>
+
+              <p>
+                My work combines machine learning, data analysis, software
+                development, and practical automation. I enjoy taking a messy
+                real-world problem, understanding the data behind it, and
+                building a solution that can actually be used.
+              </p>
+
+              <p>
+                My final-year thesis focused on{" "}
+                <span className="font-medium text-neutral-900">
+                  diabetes prediction on highly imbalanced datasets
+                </span>
+                , where I focused on improving recall so that more potential
+                diabetes cases could be identified.
+              </p>
+            </div>
+
+            {/* Stats */}
+            <div className="mt-14 grid grid-cols-2 border-t border-neutral-300 md:grid-cols-4">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.2 + index * 0.08,
+                  }}
+                  className={`py-7 ${
+                    index > 0
+                      ? "border-l border-neutral-300 pl-5 md:pl-7"
+                      : ""
+                  } ${
+                    index >= 2
+                      ? "border-t border-neutral-300 md:border-t-0"
+                      : ""
+                  }`}
+                >
+                  <p className="text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
                     {stat.value}
                   </p>
-                  <p className="text-sm text-gray-400 mt-1">{stat.label}</p>
-                </div>
-              </motion.div>
-            ))}
+
+                  <p className="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-neutral-500">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

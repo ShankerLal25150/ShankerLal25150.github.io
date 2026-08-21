@@ -8,7 +8,7 @@ import PortfolioContact from "./PortfolioContact";
 
 export default function Portfolio() {
   return (
-    <div className="bg-[#0B0D12] min-h-screen">
+    <div className="min-h-screen bg-[#f7f7f5]">
       <PortfolioHero />
       <PortfolioAbout />
       <PortfolioExperience />

@@ -1,91 +1,165 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
     title: "Diabetes Prediction Using Machine Learning",
     type: "Final Year Thesis",
-    description: "Developed ML models for clinical diabetes prediction on large-scale, imbalanced datasets.",
+    description:
+      "Developed machine learning models for diabetes prediction using large-scale, highly imbalanced datasets, with a focus on improving recall for potential diabetes cases.",
     highlights: [
-      "Trained XGBoost, Random Forest, Logistic Regression on ~100K clinical & ~254K BRFSS records",
-      "Tackled severe class imbalance (46:1 ratio) → achieved >200% recall improvement",
-      "Key results: Clinical AUC 0.92, Recall 0.85 | BRFSS Recall 0.88 (from 0.28)",
-      "Methods: ADASYN resampling, class weighting, hyperparameter tuning, threshold optimization"
+      "Trained XGBoost, Random Forest, and Logistic Regression on approximately 100K clinical and 254K BRFSS records.",
+      "Addressed severe class imbalance with ADASYN, class weighting, and threshold optimization.",
+      "Achieved a Clinical AUC of 0.92 with 0.85 recall and BRFSS recall of 0.88.",
+      "Applied hyperparameter tuning and evaluation strategies focused on identifying more potential diabetes cases.",
     ],
-    gradient: "from-purple-500 to-blue-500"
+    technologies: [
+      "Python",
+      "XGBoost",
+      "Random Forest",
+      "Scikit-learn",
+      "Pandas",
+    ],
+    github: "https://github.com/ShankerLal25150/FYPMachineLearning",
   },
   {
-    title: "Internship: Embedded Systems & Automation",
-    type: "Professional Experience",
-    description: "Computing & Education Technology Centre, University of Pécs",
+    title: "Air Quality Index Forecasting",
+    type: "Data Science Internship",
+    description:
+      "Built an end-to-end data workflow for environmental data, transforming raw inputs into standardized 72-hour Air Quality Index forecasts and decision-ready outputs.",
     highlights: [
-      "SFTP Debugging: Fixed directory-handling bug between MySecureShell and Paramiko (root mapping issue)",
-      "IoT Hardware: Built event-driven system with ESP8266 + physical switches triggering HTTP requests",
-      "Automation Pipeline: Designed file-monitoring system (detect → process → send → delete)"
+      "Built an automated data pipeline covering data ingestion, feature engineering, forecasting, and reporting.",
+      "Automated model retraining and daily AQI reporting using Pandas and GitHub Actions.",
+      "Developed an interactive Streamlit dashboard for forecast visualization and decision support.",
     ],
-    gradient: "from-green-500 to-emerald-500"
+    technologies: [
+      "Python",
+      "Pandas",
+      "XGBoost",
+      "Streamlit",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/ShankerLal25150/aqi_prediction_Thar",
   },
   {
     title: "University Administration System",
     type: "Academic Project",
-    description: "Built a Java and Spring Boot-based university system for efficient student record and workflow management.",
+    description:
+      "Built a Java and Spring Boot-based backend system for university administration, supporting student records, data management, and API-based workflows.",
     highlights: [
-      "Integrated MySQL for secure data handling",
-      "Employed SQL queries for analysis and reporting",
-      "Documented APIs with Swagger for seamless integration"
+      "Developed a RESTful backend using Java and Spring Boot.",
+      "Integrated MySQL for structured data storage and management.",
+      "Implemented SQL queries for data handling, analysis, and reporting.",
+      "Documented APIs with Swagger for easier testing and integration.",
     ],
-    gradient: "from-orange-500 to-red-500"
-  }
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "REST API",
+      "Swagger",
+    ],
+    github:
+      "https://github.com/ShankerLal25150/UniversityAdministrationAPI-JavaBackend",
+  },
 ];
 
 export default function PortfolioProjects() {
   return (
-    <section className="py-20 relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section
+      id="projects"
+      className="relative bg-[#f7f7f5] py-24 text-[#171717]"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-16 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Projects
-            </span>
+          <h2 className="text-5xl font-semibold tracking-tight sm:text-6xl">
+            Projects
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+
+          <p className="mt-4 text-lg text-neutral-500">
+            Selected work and technical projects
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        {/* Projects */}
+        <div className="border-t border-neutral-200">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+              }}
+              className="grid gap-8 border-b border-neutral-200 py-10 lg:grid-cols-[200px_1fr]"
             >
-              <div className="relative group h-full">
-                <div className={`absolute -inset-0.5 bg-gradient-to-r ${project.gradient} rounded-xl opacity-30 group-hover:opacity-60 transition-opacity duration-300 blur`} />
-                <div className="relative bg-[#0B0D12] rounded-xl p-8 border border-gray-800 h-full">
-                  <span className={`inline-block px-3 py-1 bg-gradient-to-r ${project.gradient} rounded-full text-sm text-white font-medium mb-4`}>
-                    {project.type}
-                  </span>
-                  <h3 className="text-xl font-semibold text-white mb-3">{project.title}</h3>
-                  <p className="text-gray-300 mb-4">{project.description}</p>
-                  <ul className="space-y-2">
-                    {project.highlights.map((highlight, i) => (
-                      <li key={i} className="flex items-start gap-2 text-gray-400 text-sm">
-                        <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${project.gradient} flex-shrink-0`} />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
+              {/* Project Type */}
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-400">
+                  {project.type}
+                </p>
+              </div>
+
+              {/* Project Content */}
+              <div className="relative">
+
+                {/* GitHub Arrow */}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} on GitHub`}
+                  className="absolute right-0 top-0 text-neutral-400 transition-colors hover:text-black"
+                >
+                  <ArrowUpRight className="h-6 w-6" />
+                </a>
+
+                <h3 className="pr-12 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {project.title}
+                </h3>
+
+                <p className="mt-4 max-w-4xl text-base leading-7 text-neutral-500 sm:text-lg">
+                  {project.description}
+                </p>
+
+                {/* Highlights */}
+                <ul className="mt-6 space-y-3">
+                  {project.highlights.map((highlight, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-sm leading-6 text-neutral-500 sm:text-base"
+                    >
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Technologies */}
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs text-neutral-500"
+                    >
+                      {technology}
+                    </span>
+                  ))}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

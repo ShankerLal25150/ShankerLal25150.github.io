@@ -1,41 +1,31 @@
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { Analytics } from "@vercel/analytics/react";
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mono",
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
+
   title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
+    default: "Shanker Lal Meghwar",
+    template: `%s | Shanker Lal Meghwar`,
   },
-  description: DATA.description,
+
+  description:
+    "Computer Science graduate focused on Machine Learning, Data Science, and practical software systems.",
+
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: "Shanker Lal Meghwar",
+    description:
+      "Computer Science graduate focused on Machine Learning, Data Science, and practical software systems.",
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: "Shanker Lal Meghwar",
     locale: "en_US",
     type: "website",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -47,13 +37,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   twitter: {
-    title: `${DATA.name}`,
+    title: "Shanker Lal Meghwar",
     card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
   },
 };
 
@@ -64,30 +51,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
+      <body className="min-h-screen w-full bg-[#f7f7f5] text-[#171717] dark:bg-[#0f1012] dark:text-[#f5f5f5]">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+        >
           <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <main className="min-h-screen w-full">
               {children}
-            </div>
-            <Navbar />
+            </main>
+
             <Analytics />
           </TooltipProvider>
         </ThemeProvider>

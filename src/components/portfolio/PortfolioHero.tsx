@@ -1,80 +1,196 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  MapPin,
+} from "lucide-react";
 
 export default function PortfolioHero() {
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0B0D12] via-[#1a1f2e] to-[#0B0D12]" />
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-      </div>
-      
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="inline-block px-4 py-2 mb-6 text-sm font-medium bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30 rounded-full text-purple-300">
-            Welcome to my portfolio
-          </span>
-        </motion.div>
-        
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl md:text-7xl font-bold mb-6"
-        >
-          <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
-            Shanker Lal Meghwar
-          </span>
-        </motion.h1>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-xl md:text-2xl text-gray-300 mb-8"
-        >
-          Machine Learning & <span className="text-purple-400">Data Science</span>
-        </motion.p>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-wrap justify-center gap-4 text-gray-400"
-        >
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-green-400 rounded-full" />
-            Budapest, Hungary
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-blue-400 rounded-full" />
-            meghwarshanker24@gmail.com
-          </span>
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-12"
-        >
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-medium hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300"
+    <section
+      id="home"
+      className="relative min-h-screen bg-[#f7f7f5] text-[#171717]"
+    >
+      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 sm:px-8 lg:px-12">
+
+        {/* Navigation */}
+        <nav className="flex items-center justify-between border-b border-neutral-200 py-6">
+          <Link
+            href="#home"
+            className="text-lg font-semibold tracking-tight"
           >
-            Explore My Journey
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
+            Shanker Lal
+          </Link>
+
+          <div className="hidden items-center gap-8 text-sm text-neutral-600 md:flex">
+            <a
+              href="#about"
+              className="transition-colors hover:text-black"
+            >
+              About
+            </a>
+
+            <a
+              href="#experience"
+              className="transition-colors hover:text-black"
+            >
+              Experience
+            </a>
+
+            <a
+              href="#projects"
+              className="transition-colors hover:text-black"
+            >
+              Projects
+            </a>
+
+            <a
+              href="#skills"
+              className="transition-colors hover:text-black"
+            >
+              Skills
+            </a>
+
+            <a
+              href="#contact"
+              className="transition-colors hover:text-black"
+            >
+              Contact
+            </a>
+          </div>
+
+          <a
+            href="/Shanker_Lal_Meghwar_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium underline decoration-neutral-300 underline-offset-8 transition-colors hover:decoration-black"
+          >
+            CV ↗
           </a>
-        </motion.div>
+        </nav>
+
+        {/* Hero Content */}
+        <div className="grid flex-1 items-center gap-16 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-20">
+
+          {/* Left Side */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
+              Computer Science Graduate
+            </p>
+
+            <h1 className="text-[4rem] font-semibold leading-[0.92] tracking-[-0.055em] sm:text-7xl lg:text-[6.8rem]">
+              Shanker Lal
+              <br />
+              <span className="text-neutral-400">
+                Meghwar
+              </span>
+            </h1>
+
+            <p className="mt-9 max-w-2xl text-xl leading-relaxed text-neutral-600 sm:text-2xl">
+              I build practical{" "}
+              <strong className="font-semibold text-neutral-900">
+                data, machine learning, and software systems.
+              </strong>
+            </p>
+
+            {/* Contact Information */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-neutral-500">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4" />
+                Budapest, Hungary
+              </span>
+
+              <a
+                href="mailto:meghwarshanker24@gmail.com"
+                className="transition-colors hover:text-black"
+              >
+                meghwarshanker24@gmail.com
+              </a>
+            </div>
+
+            {/* Buttons */}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+              >
+                View Projects
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-medium transition-colors hover:bg-neutral-100"
+              >
+                Get in touch
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-10 flex gap-6 text-sm">
+              <a
+                href="https://github.com/ShankerLal25150"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-neutral-300 underline-offset-8 hover:decoration-black"
+              >
+                GitHub
+              </a>
+
+              <a
+                href="https://linkedin.com/in/shanker-lal-meghwar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-neutral-300 underline-offset-8 hover:decoration-black"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Side - Photo */}
+          <motion.div
+            initial={{ opacity: 0, x: 25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="flex justify-center lg:justify-end"
+          >
+            <div className="w-full max-w-md">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-neutral-200">
+                <Image
+                  src="/me.png"
+                  alt="Shanker Lal Meghwar"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 90vw, 420px"
+                />
+              </div>
+
+              <div className="mt-4 flex justify-between border-t border-neutral-200 pt-4 text-xs uppercase tracking-[0.16em] text-neutral-500">
+                <span>Based in Hungary</span>
+                <span>2026</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Bottom */}
+        <a
+          href="#about"
+          className="flex items-center gap-2 border-t border-neutral-200 py-5 text-xs uppercase tracking-[0.18em] text-neutral-400 transition-colors hover:text-neutral-700"
+        >
+          <ArrowDown className="h-4 w-4" />
+          Scroll to explore
+        </a>
       </div>
     </section>
   );
