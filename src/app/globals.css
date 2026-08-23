@@ -251,3 +251,84 @@
     @apply border-b-0;
   }
 }
+
+
+/* =========================================================
+   Organic / Liquid Portfolio Photo
+========================================================= */
+
+.liquid-photo {
+  width: 270px;
+  height: 320px;
+
+  border-radius: 42% 58% 52% 48% / 34% 42% 58% 66%;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.08);
+
+  animation: liquidMorph 10s ease-in-out infinite;
+
+  will-change: border-radius, transform;
+}
+
+.liquid-photo-image {
+  animation: liquidFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+
+/* Liquid shape movement */
+@keyframes liquidMorph {
+  0% {
+    border-radius: 42% 58% 52% 48% / 34% 42% 58% 66%;
+  }
+
+  25% {
+    border-radius: 52% 48% 42% 58% / 45% 35% 65% 55%;
+  }
+
+  50% {
+    border-radius: 36% 64% 58% 42% / 55% 42% 58% 45%;
+  }
+
+  75% {
+    border-radius: 58% 42% 48% 52% / 40% 60% 40% 60%;
+  }
+
+  100% {
+    border-radius: 42% 58% 52% 48% / 34% 42% 58% 66%;
+  }
+}
+
+
+/* Very subtle floating movement */
+@keyframes liquidFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-photo,
+  .liquid-photo-image {
+    animation: none;
+  }
+}
+
+
+/* Mobile sizing */
+@media (max-width: 640px) {
+  .liquid-photo {
+    width: 220px;
+    height: 260px;
+  }
+}

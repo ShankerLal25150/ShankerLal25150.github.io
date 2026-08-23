@@ -74,7 +74,7 @@ export default function PortfolioHero() {
         </nav>
 
         {/* Hero Content */}
-        <div className="grid flex-1 items-center gap-16 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-20">
+        <div className="grid flex-1 items-center gap-12 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-20">
 
           {/* Left Side */}
           <motion.div
@@ -156,28 +156,30 @@ export default function PortfolioHero() {
             </div>
           </motion.div>
 
-          {/* Right Side - Photo */}
+          {/* Right Side - Organic / Liquid Photo */}
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="flex justify-center lg:justify-end"
+            className="flex items-center justify-center lg:justify-end"
           >
-            <div className="w-full max-w-md">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-neutral-200">
+            <div className="relative flex items-center justify-center">
+
+              {/* Very subtle background glow */}
+              <div className="absolute h-[260px] w-[260px] rounded-full bg-neutral-300/20 blur-3xl sm:h-[300px] sm:w-[300px]" />
+
+              {/* Organic image */}
+              <div className="liquid-photo relative h-[270px] w-[270px] overflow-hidden bg-neutral-200 sm:h-[300px] sm:w-[300px]">
+
                 <Image
                   src="/me.png"
                   alt="Shanker Lal Meghwar"
                   fill
                   priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 90vw, 420px"
+                  className="liquid-photo-image object-cover object-center"
+                  sizes="(max-width: 640px) 270px, 300px"
                 />
-              </div>
 
-              <div className="mt-4 flex justify-between border-t border-neutral-200 pt-4 text-xs uppercase tracking-[0.16em] text-neutral-500">
-                <span>Based in Hungary</span>
-                <span>2026</span>
               </div>
             </div>
           </motion.div>
