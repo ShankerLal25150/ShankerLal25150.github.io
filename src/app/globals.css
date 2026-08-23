@@ -254,8 +254,22 @@
 
 
 /* =========================================================
+   GLOBAL CONTENT WIDTH / PAGE MARGINS
+   ========================================================= */
+
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+
+/* =========================================================
    Organic / Liquid Portfolio Photo
-========================================================= */
+   ========================================================= */
 
 .liquid-photo {
   width: 270px;
@@ -279,7 +293,10 @@
 }
 
 
-/* Liquid shape movement */
+/* =========================================================
+   Liquid shape movement
+   ========================================================= */
+
 @keyframes liquidMorph {
   0% {
     border-radius: 42% 58% 52% 48% / 34% 42% 58% 66%;
@@ -303,7 +320,10 @@
 }
 
 
-/* Very subtle floating movement */
+/* =========================================================
+   Very subtle floating movement
+   ========================================================= */
+
 @keyframes liquidFloat {
   0%,
   100% {
@@ -316,7 +336,10 @@
 }
 
 
-/* Respect users who prefer reduced motion */
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .liquid-photo,
   .liquid-photo-image {
@@ -325,8 +348,16 @@
 }
 
 
-/* Mobile sizing */
+/* =========================================================
+   Mobile sizing
+   ========================================================= */
+
 @media (max-width: 640px) {
+  .page-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .liquid-photo {
     width: 220px;
     height: 260px;
