@@ -40,6 +40,7 @@ export default function PortfolioExperience() {
       className="bg-[#f7f7f5] px-6 py-24 text-[#171717] dark:bg-[#0f1012] dark:text-[#f5f5f5] sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
+
         {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -57,12 +58,16 @@ export default function PortfolioExperience() {
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Center timeline line */}
-          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-black/30 dark:bg-white/20 md:block" />
+        {/* =========================================================
+            DESKTOP TIMELINE
+            Hidden on mobile, visible from md and above
+        ========================================================= */}
+        <div className="relative hidden md:block">
 
-          <div className="space-y-16 md:space-y-24">
+          {/* Center timeline line */}
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-black/30 dark:bg-white/20" />
+
+          <div className="space-y-24">
             {experiences.map((experience, index) => {
               const isLeft = index % 2 === 0;
 
@@ -85,25 +90,25 @@ export default function PortfolioExperience() {
                     duration: 0.6,
                     delay: index * 0.15,
                   }}
-                  className="relative md:grid md:grid-cols-2 md:gap-16"
+                  className="relative grid grid-cols-2 gap-16"
                 >
                   {/* Timeline icon */}
-                  <div className="absolute left-1/2 top-8 z-20 hidden h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border border-black/10 bg-[#f7f7f5] shadow-sm dark:border-white/10 dark:bg-[#0f1012] md:flex">
+                  <div className="absolute left-1/2 top-8 z-20 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border border-black/10 bg-[#f7f7f5] shadow-sm dark:border-white/10 dark:bg-[#0f1012]">
                     <BriefcaseBusiness className="h-7 w-7 text-[#171717] dark:text-white" />
                   </div>
 
                   {/* LEFT SIDE */}
                   <div
-                    className={`${
+                    className={
                       isLeft
-                        ? "md:col-start-1 md:row-start-1"
-                        : "md:col-start-1 md:row-start-1 md:flex md:items-start md:justify-end"
-                    }`}
+                        ? "col-start-1 row-start-1"
+                        : "col-start-1 row-start-1 flex items-start justify-end"
+                    }
                   >
                     {isLeft ? (
                       <ExperienceCard experience={experience} />
                     ) : (
-                      <div className="hidden pr-2 pt-10 text-right md:block">
+                      <div className="pr-2 pt-10 text-right">
                         <p className="text-lg font-medium text-black/40 dark:text-white/40">
                           {experience.date}
                         </p>
@@ -117,14 +122,14 @@ export default function PortfolioExperience() {
 
                   {/* RIGHT SIDE */}
                   <div
-                    className={`${
+                    className={
                       isLeft
-                        ? "md:col-start-2 md:row-start-1 md:flex md:items-start md:justify-start"
-                        : "md:col-start-2 md:row-start-1"
-                    }`}
+                        ? "col-start-2 row-start-1 flex items-start justify-start"
+                        : "col-start-2 row-start-1"
+                    }
                   >
                     {isLeft ? (
-                      <div className="hidden pl-2 pt-10 md:block">
+                      <div className="pl-2 pt-10">
                         <p className="text-lg font-medium text-black/40 dark:text-white/40">
                           {experience.date}
                         </p>
@@ -143,25 +148,30 @@ export default function PortfolioExperience() {
           </div>
         </div>
 
-        {/* Mobile timeline */}
-        <div className="mt-16 space-y-8 md:hidden">
+        {/* =========================================================
+            MOBILE TIMELINE
+            Only visible on mobile
+        ========================================================= */}
+        <div className="mt-16 space-y-10 md:hidden">
           {experiences.map((experience, index) => (
             <motion.div
               key={`mobile-${experience.role}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.1,
               }}
               className="relative border-l border-black/20 pl-6 dark:border-white/20"
             >
+              {/* Mobile timeline icon */}
               <div className="absolute -left-[17px] top-6 flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-[#f7f7f5] dark:border-white/10 dark:bg-[#0f1012]">
                 <BriefcaseBusiness className="h-4 w-4" />
               </div>
 
-              <div className="mb-3">
+              {/* Date + Location */}
+              <div className="mb-4">
                 <p className="text-sm font-medium text-black/45 dark:text-white/45">
                   {experience.date}
                 </p>
@@ -171,6 +181,7 @@ export default function PortfolioExperience() {
                 </p>
               </div>
 
+              {/* Experience card */}
               <ExperienceCard experience={experience} />
             </motion.div>
           ))}
